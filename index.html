@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padel On</title>
+
+</head>
+<body>
+<p>Abriendo… <a id="enlace" href="https://script.google.com/macros/s/AKfycbzRThan1nAIwkWVqBL3H51DaTkjy5odrC4ptyoVVWEUSSZwW6tnneNqN_ndCL_b1F0bzA/exec?vista=panel">Continuar</a></p>
+<script>
+// Única pieza que cambia si se migra el backend: la URL de la web app.
+// /?m=MESA1 -> pedido de esa mesa (QR de madera). Sin parámetro -> panel de administración.
+var APP = 'https://script.google.com/macros/s/AKfycbzRThan1nAIwkWVqBL3H51DaTkjy5odrC4ptyoVVWEUSSZwW6tnneNqN_ndCL_b1F0bzA/exec';
+var m = new URLSearchParams(location.search).get('m');
+var destino = /^[A-Za-z0-9_-]{2,20}$/.test(m || '')
+  ? APP + '?location=' + encodeURIComponent(m.toUpperCase())
+  : APP + '?vista=panel';
+location.replace(destino);
+</script>
+</body>
+</html>
